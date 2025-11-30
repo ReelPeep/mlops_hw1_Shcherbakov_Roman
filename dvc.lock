@@ -1,0 +1,40 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: params.yaml
+      hash: md5
+      md5: 4e35ac5532d716616349523adaf06f1d
+      size: 139
+    - path: src/prepare.py
+      hash: md5
+      md5: ac41f646ea55e976868f02cd26cc244a
+      size: 1017
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 710c46a81b1e062348ed600ea897d8e3.dir
+      size: 3006
+      nfiles: 2
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 710c46a81b1e062348ed600ea897d8e3.dir
+      size: 3006
+      nfiles: 2
+    - path: params.yaml
+      hash: md5
+      md5: 4e35ac5532d716616349523adaf06f1d
+      size: 139
+    - path: src/train.py
+      hash: md5
+      md5: 88108f5b73fdef06bd6098b9fc2ca53b
+      size: 2178
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: f61b621b59c3d8bf80e3f7d1d077f980
+      size: 1327
